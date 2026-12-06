@@ -215,7 +215,7 @@
       $('net').textContent=main?'Solana Mainnet':'Solana Devnet';$('net').className=main?'main':'';
       $('fnet').textContent=main?'mainnet, with real SOL':'devnet, which is free test money';
       $('air').hidden=main;$('aibox').hidden=!j.ai;document.body.classList.toggle('hasai',!!j.ai);
-      if(j.ca){$('cabar').hidden=false;$('catext').textContent=j.ca}
+      if(j.ca){$('cabar').hidden=false;$('catext').textContent=j.ca;$('camain').href='/coin/'+j.ca}
       redraw();drawLaunches(j.launches,j.count);
     }).catch(function(){say('Could not load the launchpad. Refresh in a minute.','err')});
   }

@@ -25,7 +25,8 @@ Status: first build. **Not yet run against a live network.** Test on devnet befo
 | `PUMP_PLATFORM_BPS` | that share, in basis points; default 100 (1% of creator fees), at most 1000 |
 | `FOUNDER_WALLET` | its mainnet launches open GMGN unless a coin is set to another site; anyone can choose GMGN or Padre per coin under Optional links |
 | `ADMIN_TOKEN` | password for `/admin` |
-| `TOKEN_CA`, `BLOCKED_WORDS` | optional |
+| `TOKEN_CA` | the main CryptoGamePad coin: shown on the front page with a link to its coin page, so everyone else launches alongside it |
+| `BLOCKED_WORDS` | optional |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | turn on AI ideas with Cloudflare Workers AI (free daily allowance) |
 | `OPENAI_API_KEY` | turns on AI ideas with OpenAI, used only if the Cloudflare pair is not set |
 | `CLOUDFLARE_TEXT_MODEL`, `CLOUDFLARE_IMAGE_MODEL` | default Llama 3.3 70B (fast) and FLUX.1 schnell |
