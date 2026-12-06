@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scrap Kings: Play</title>
+<link rel="icon" href="/favicon.svg?v=sp2" type="image/svg+xml">
+<meta name="theme-color" content="#16161a">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#16161a;color:#f4f1e8;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;background:rgba(22,22,26,.88);border:1px solid #3a3a42;border-radius:14px;padding:16px}
+#garage{left:16px;top:16px;bottom:16px;width:min(380px,calc(100vw - 32px));overflow:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffb800;margin:16px 0 6px}
+.sub{color:#9c978a;margin:0 0 8px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#2c2c33;border:1px solid #4a4a54;border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:#ffb800}button.on{border-color:#ffb800;background:#3a3220}button:disabled{opacity:.4;cursor:default}
+button.go{background:#ffb800;color:#16161a;font-weight:700;border-color:#ffb800;padding:12px 18px;width:100%;margin-top:14px;font-size:16px}
+.card{flex:1;min-width:100px;text-align:left}.card b{display:block}.card small{color:#9c978a}
+.slots{display:flex;gap:6px;flex-wrap:wrap}.slot{width:48px;height:48px;padding:0;font-size:11px;line-height:1.1}.slot.empty{border-style:dashed;color:#6b675c}
+input[type=text]{width:100%;font:inherit;background:#26262c;color:inherit;border:1px solid #4a4a54;border-radius:10px;padding:8px 10px}
+.stat{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}.stat span:last-child{font-variant-numeric:tabular-nums}
+#hud{top:12px;left:50%;transform:translateX(-50%);text-align:center;padding:8px 18px;pointer-events:none;min-width:240px}
+#hud b{font-size:20px}#me{left:16px;bottom:16px;width:240px;pointer-events:none}
+.bar{height:12px;background:#26262c;border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#4cd964;width:100%}
+#board{right:16px;top:16px;min-width:170px;pointer-events:none;font-size:13px}
+#help{right:16px;bottom:16px;font-size:12px;color:#9c978a;pointer-events:none}
+.tag{position:fixed;transform:translate(-50%,-100%);font-size:12px;text-align:center;pointer-events:none;text-shadow:0 1px 2px #000;white-space:nowrap}
+.tag i{display:block;width:44px;height:4px;background:#000;margin:2px auto 0;border-radius:2px}.tag i u{display:block;height:100%;background:#ff5a4d}
+.hidden{display:none!important}a{color:#ffb800}
+@media(max-width:700px){#board,#help{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="garage" class="panel">
+  <h1>Scrap Kings</h1><p class="sub">Build your wreck, then enter the arena. <a href="/">Home</a></p>
+  <h2>Driver name</h2><input type="text" id="name" maxlength="14" placeholder="Driver">
+  <h2>Chassis</h2><div class="row" id="chassis"></div>
+  <h2>Parts <span id="slotinfo" class="sub"></span></h2><div class="slots" id="slots"></div>
+  <div class="row" id="palette" style="margin-top:8px"></div>
+  <h2>Stats</h2><div id="stats"></div>
+  <button class="go" id="enter" type="button">Enter arena</button>
+  <p class="sub" style="margin-top:10px">Scrap earned: <b id="scrap">0</b></p>
+</div>
+<div id="hud" class="panel hidden"><b id="status"></b><div class="sub" id="substatus"></div></div>
+<div id="me" class="panel hidden"><div class="stat"><span id="myname"></span><span id="myhp"></span></div><div class="bar"><i id="mybar"></i></div></div>
+<div id="board" class="panel hidden"></div>
+<div id="help" class="panel hidden">W/S or arrows: drive &nbsp; A/D: steer<br>Space: rocket &nbsp; E: mine &nbsp; Shift: nitro<br><button id="back" type="button" style="pointer-events:auto;margin-top:6px">Back to garage</button></div>
+<div id="tags"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script src="/game/parts.js"></script>
+<script type="module" src="/play.js"></script>
+</body>
+</html>

@@ -639,6 +639,9 @@ const server = http.createServer(async (req, res) => {
       return res.end(fs.readFileSync(INDEX));
     }
     if (p === '/admin/launch') { res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' }); return res.end(fs.readFileSync(LAUNCHER)); }
+    if (p === '/play') { res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' }); return res.end(fs.readFileSync(path.join(__dirname, 'play.html'))); }
+    if (p === '/play.js') return serveStatic(res, path.join(__dirname, 'play.js'), 'application/javascript; charset=utf-8', { 'Cache-Control': 'no-cache' });
+    if (p === '/game/parts.js') return serveStatic(res, path.join(__dirname, 'game', 'parts.js'), 'application/javascript; charset=utf-8', { 'Cache-Control': 'no-cache' });
     if (p === '/placeholder-logo.svg') return send(res, 200, PLACEHOLDER_LOGO, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' });
     if (p === '/share-card.png') return serveStatic(res, path.join(__dirname, 'share-card.png'), 'image/png');
     if (p === '/favicon.svg') { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' }); return res.end(FAVICON); }
@@ -650,5 +653,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+require('./game/server.js').install(server);
 if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log('Scrap Kings listening on ' + PORT + ', data in ' + DATA_DIR));
 module.exports = server;

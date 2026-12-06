@@ -6,8 +6,9 @@
   "scripts": {
     "build": "node build.mjs",
     "start": "node server.js",
-    "test": "node test/cryptogamepad.test.js",
-    "test:guard": "esbuild test/guard.test.mjs --bundle --platform=node --outfile=dist/guard.test.cjs --log-level=warning && node dist/guard.test.cjs"
+    "test": "node test/cryptogamepad.test.js && node test/game.test.js",
+    "test:guard": "esbuild test/guard.test.mjs --bundle --platform=node --outfile=dist/guard.test.cjs --log-level=warning && node dist/guard.test.cjs",
+    "test:game": "node test/game.test.js"
   },
   "engines": {
     "node": ">=20"

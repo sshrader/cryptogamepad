@@ -50,3 +50,17 @@ pump.fun launches use an address lookup table, which each wallet sets up once.
 3. The browser builds each launch with the Raydium or pump.fun SDK and checks it (`src/guard.js`, `src/guard-pump.js`): only this coin, and no more SOL than the first buy.
 4. Every launch is dry run, then the wallet approves them all together.
 5. The server reads each launch from the chain before listing it.
+
+## The game
+
+`/play` is a 3D multiplayer demolition derby. Build a car in the garage (chassis, then armor, spikes, saws, rocket pods, mines, nitro), enter the arena and be the last car standing while the ring shrinks. Empty seats are filled with bots, so a round always starts.
+
+- `game/sim.js` is the authoritative arena (flat 2D physics, 30 ticks a second); the browser only sends inputs and draws.
+- `game/parts.js` holds the parts and the build rules; the server checks every build.
+- `game/ws.js` is a small WebSocket server, so the game adds no packages. Route: `/ws/play`.
+- `play.js` draws the arena with Three.js, loaded from a CDN.
+- Scrap is stored in the browser for now. Saving it on the server per wallet, and unlocking parts with it, comes next.
+
+Deploy on Railway with `railway.json`; one small instance runs many rooms. Rooms live in memory, so a restart ends current matches.
+
+The coin launcher is at `/admin/launch`, not on the public site.
