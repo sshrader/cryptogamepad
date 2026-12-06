@@ -2,7 +2,7 @@
   "name": "cryptogamepad",
   "version": "0.1.0",
   "private": true,
-  "description": "CryptoGamePad: launch 1 to 3 coins at once on Raydium LaunchLab or pump.fun, from your own wallet.",
+  "description": "Scrap Kings: launch 1 to 3 coins at once on Raydium LaunchLab or pump.fun, from your own wallet.",
   "scripts": {
     "build": "node build.mjs",
     "start": "node server.js",

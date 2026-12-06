@@ -5,7 +5,7 @@ ctx.window = ctx.self = ctx.globalThis = ctx;
 ctx.location = { origin: 'http://localhost', protocol: 'http:', host: 'localhost' };
 ctx.navigator = { userAgent: 'test' };
 vm.createContext(ctx);
-try { vm.runInContext(fs.readFileSync(__dirname + '/../dist/launch.js', 'utf8') + '\nthis.__api = CryptoGamePadLaunch;', ctx); }
+try { vm.runInContext(fs.readFileSync(__dirname + '/../dist/launch.js', 'utf8') + '\nthis.__api = ScrapKingsLaunch;', ctx); }
 catch (e) { // the bundle is minified, so print only the error and where it happened
   console.log('BUNDLE ERROR: ' + (e && e.name) + ': ' + String(e && e.message).slice(0, 400));
   console.log(String(e && e.stack).split('\n').filter((l) => /^\s+at /.test(l)).slice(0, 5).map((l) => l.slice(0, 200)).join('\n'));

@@ -1,12 +1,12 @@
-/* CryptoGamePad colors: deep blue ground and yellow actions (owner's choice), with the seared slice for the batch slots. */
+/* Scrap Kings colors: deep blue ground and yellow actions (owner's choice), with the seared slice for the batch slots. */
 /* ITC Souvenir Bold if it is installed or a licensed file is in fonts/ (see fonts/README.md); otherwise the next font in --head. */
-@font-face{font-family:'CryptoGamePad Souvenir';font-weight:100 900;font-display:swap;src:local('ITC Souvenir Bold'),local('ITCSouvenir-Bold'),local('Souvenir Bold'),url('/fonts/souvenir-bold.woff2') format('woff2')}
+@font-face{font-family:'Scrap Kings Souvenir';font-weight:100 900;font-display:swap;src:local('ITC Souvenir Bold'),local('ITCSouvenir-Bold'),local('Souvenir Bold'),url('/fonts/souvenir-bold.woff2') format('woff2')}
 :root{
   font-variation-settings:'SOFT' 100;
   color-scheme:dark;
   --page:#0d3482;--panel:#15429a;--raise:#1e51af;--field:#0a2863;--line:#4272ca;--line2:#2d5cb2;
   --ink:#fff;--dim:#c6d6f7;--accent:#ffd21f;--accent2:#ffe263;--onaccent:#0a2760;--meat:#a4503f;--crust:#6f2c1f;--glaze:#ffd21f;--link:#ffe27a;--good:#aaee90;--bad:#ffb4a2;--warn:#ffd21f;
-  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--head:'CryptoGamePad Souvenir',Fraunces,Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--head:'Scrap Kings Souvenir',Fraunces,Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

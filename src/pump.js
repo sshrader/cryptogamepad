@@ -1,5 +1,5 @@
 // pump.fun launches. Each coin is created with your first buy in one transaction, and carries the creator fee split that
-// gives CryptoGamePad its share: in the same transaction when it fits, otherwise in a second one approved at the same time.
+// gives Scrap Kings its share: in the same transaction when it fits, otherwise in a second one approved at the same time.
 // Both need a lookup table, set up once per wallet.
 import { AddressLookupTableProgram, ComputeBudgetProgram, Keypair, PublicKey, Transaction, TransactionMessage, VersionedTransaction, LAMPORTS_PER_SOL } from '@solana/web3.js';
 import { NATIVE_MINT, TOKEN_PROGRAM_ID } from '@solana/spl-token';

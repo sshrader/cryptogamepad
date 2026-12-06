@@ -1,5 +1,5 @@
-// Browser side of CryptoGamePad: builds 1 to 3 launches (Raydium LaunchLab here, pump.fun in pump.js), checks them, has the wallet approve them together, sends them.
-// Bundled to dist/launch.js by build.mjs and exposed as window.CryptoGamePadLaunch.
+// Browser side of Scrap Kings: builds 1 to 3 launches (Raydium LaunchLab here, pump.fun in pump.js), checks them, has the wallet approve them together, sends them.
+// Bundled to dist/launch.js by build.mjs and exposed as window.ScrapKingsLaunch.
 import { ComputeBudgetProgram, Connection, Keypair, PublicKey, LAMPORTS_PER_SOL } from '@solana/web3.js';
 import { NATIVE_MINT, TOKEN_PROGRAM_ID, createCloseAccountInstruction, getAssociatedTokenAddressSync } from '@solana/spl-token';
 import {
@@ -190,7 +190,7 @@ export async function claimPlatformFees({ cluster, programId, platformId, wallet
 
 // ---------- the owner's one-time platform setup ----------
 
-// Creates CryptoGamePad's own LaunchLab platform account, so the platform fee goes to the signing wallet. Returns its address.
+// Creates Scrap Kings's own LaunchLab platform account, so the platform fee goes to the signing wallet. Returns its address.
 export async function createPlatform({ cluster, programId, wallet, user, web, img, feeBps, creatorFeeBps }, step) {
   const { cfg, conn } = await open(cluster);
   const userKey = new PublicKey(user), program = new PublicKey(programId);
@@ -208,7 +208,7 @@ export async function createPlatform({ cluster, programId, wallet, user, web, im
     // At graduation 90% of the pool's liquidity is burned and 10% is locked for the platform.
     migrateCpLockNftScale: { platformScale: new BN(100000), creatorScale: new BN(0), burnScale: new BN(900000) },
     feeRate: new BN(Math.round(feeBps * 100)), creatorFeeRate: new BN(Math.round(creatorFeeBps * 100)),
-    name: 'CryptoGamePad', web, img, txVersion: TxVersion.LEGACY
+    name: 'Scrap Kings', web, img, txVersion: TxVersion.LEGACY
   });
   await signAndSend(step, conn, cfg, wallet, userKey, transaction, 'platform setup');
   return platformId.toBase58();

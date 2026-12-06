@@ -1,5 +1,5 @@
 'use strict';
-// CryptoGamePad's icon (apple-touch-icon and favicon.ico): three rising bars on a yellow tile, drawn pixel by pixel.
+// Scrap Kings's icon (apple-touch-icon and favicon.ico): three rising bars on a yellow tile, drawn pixel by pixel.
 const { encodePng } = require('./png');
 
 function render(size) {

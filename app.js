@@ -24,8 +24,8 @@
   var NAMES={launchlab:'Raydium LaunchLab',pump:'pump.fun'};
   function share(){return st&&st.pump?(st.pump.bps/100)+'%':''}
   function feeText(v){
-    if(v==='pump')return st&&st.pump?'CryptoGamePad takes '+share()+' of each coin\u2019s creator fees and you keep the rest. The split is set inside the launch you approve. Nothing extra comes out of your first buy.':'';
-    return 'Trading fees follow the CryptoGamePad platform settings on Raydium. Your creator fees collect in one vault for your wallet.';
+    if(v==='pump')return st&&st.pump?'Scrap Kings takes '+share()+' of each coin\u2019s creator fees and you keep the rest. The split is set inside the launch you approve. Nothing extra comes out of your first buy.':'';
+    return 'Trading fees follow the Scrap Kings platform settings on Raydium. Your creator fees collect in one vault for your wallet.';
   }
   function drawVenue(){
     var off=!!st&&!st.pump;if(off&&venue==='pump')venue='launchlab';
@@ -270,10 +270,10 @@
   function b64(u8){var s='';for(var i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);return btoa(s)}
 
   $('air').addEventListener('click',async function(){
-    if(!window.CryptoGamePadLaunch){say(NOCODE,'err');return}
+    if(!window.ScrapKingsLaunch){say(NOCODE,'err');return}
     if(!pubkey)await connect();if(!pubkey)return;
     var s=stepper($('log'),[])('Faucet');
-    try{await window.CryptoGamePadLaunch.airdrop(pubkey,1);s('ok','1 devnet SOL requested')}catch(e){s('err','The faucet did not answer. Try https://faucet.solana.com')}
+    try{await window.ScrapKingsLaunch.airdrop(pubkey,1);s('ok','1 devnet SOL requested')}catch(e){s('err','The faucet did not answer. Try https://faucet.solana.com')}
   });
 
   /* ---------- creator fees ---------- */
@@ -289,10 +289,10 @@
   }
   async function checkFees(keepLog){
     if(feeBusy||!st)return;
-    if(!window.CryptoGamePadLaunch){$('feelog').textContent=NOCODE;return}
+    if(!window.ScrapKingsLaunch){$('feelog').textContent=NOCODE;return}
     if(!pubkey)await connect();if(!pubkey)return;
     feeBusy=true;$('feechk').disabled=true;$('feelist').textContent='';
-    var step=keepLog?function(){return function(){}}:stepper($('feelog'),[]),d=step('Reading your fees'),L=window.CryptoGamePadLaunch,failed=0;
+    var step=keepLog?function(){return function(){}}:stepper($('feelog'),[]),d=step('Reading your fees'),L=window.ScrapKingsLaunch,failed=0;
     try{
       var mine=(await fetch('/api/state?wallet='+encodeURIComponent(pubkey)).then(function(r){return r.json()})).mine||[];
       var wallet=function(){return{cluster:st.cluster,programId:st.program,wallet:phantom(),user:pubkey}};
@@ -354,7 +354,7 @@
       var fix=el('button','btn go','Add fee split');fix.type='button';actions.appendChild(fix);
       fix.onclick=async function(){
         fix.disabled=true;
-        try{r.splitSignature=await window.CryptoGamePadLaunch.addPumpSplit({cluster:st.cluster,wallet:phantom(),user:pubkey,platform:st.pump,mint:M},step);fix.remove();list()}catch(e){console.error(e);fix.disabled=false}
+        try{r.splitSignature=await window.ScrapKingsLaunch.addPumpSplit({cluster:st.cluster,wallet:phantom(),user:pubkey,platform:st.pump,mint:M},step);fix.remove();list()}catch(e){console.error(e);fix.disabled=false}
       };
     }else if(r.signature)box.listing=list();
     if(site){
@@ -371,7 +371,7 @@
     var bad=check();if(bad){say(bad,'err');$('review').hidden=true;return}
     say('');$('results').textContent='';
     var step=stepper($('log'),[]);
-    if(!window.CryptoGamePadLaunch){say(NOCODE,'err');return}
+    if(!window.ScrapKingsLaunch){say(NOCODE,'err');return}
     // Coins set to open on a trading site (and every coin of the founder wallet on mainnet, on GMGN unless set otherwise) get a tab now, while the click still counts.
     // Each tab is pointed at its site once the coin exists.
     var founderMain=!!(st.founder&&pubkey&&short(pubkey)===st.founder.short)&&st.cluster==='mainnet';
@@ -399,7 +399,7 @@
         s2('ok','image and metadata saved');
         batch.push({id:md.json.id,name:name,symbol:sym,uri:md.json.uri,buySol:+buyOf(c)});
       }
-      var results=await window.CryptoGamePadLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch},step);
+      var results=await window.ScrapKingsLaunch.launchBatch({venue:where,platform:st.pump,cluster:st.cluster,wallet:p,user:pubkey,programId:st.program,platformId:st.platformId,coins:batch},step);
       sent=results.some(function(r){return r.ok||r.unknown});
       results.forEach(function(r,i){$('results').appendChild(resultBox(r,token,tabs[i],sites[i]||(founderMain?'gmgn':''),step,where));tabs[i]=null});
       $('review').hidden=true;

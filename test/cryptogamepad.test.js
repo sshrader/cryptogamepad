@@ -82,7 +82,7 @@ function check(label, ok, extra) { console.log((ok ? 'PASS ' : 'FAIL ') + label 
   const info = await (await fetch(base + '/api/coin/' + la.mint)).json();
   check('coin page data answers without chain data', info.symbol === 'AAA' && Array.isArray(info.notes));
 
-  // pump.fun: off until a platform wallet is set, and a launch is only listed with CryptoGamePad's fee share in it.
+  // pump.fun: off until a platform wallet is set, and a launch is only listed with Scrap Kings's fee share in it.
   check('pump.fun is off without a platform wallet', st.pump === null);
   const platform = wallet(), dev = wallet();
   process.env.PLATFORM_WALLET = platform.address;

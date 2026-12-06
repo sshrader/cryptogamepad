@@ -1,5 +1,5 @@
 'use strict';
-// CryptoGamePad: launch 1 to 3 coins at once on Raydium LaunchLab or pump.fun. The launcher uploads the images, signs everything from their own wallet and pays the fees.
+// Scrap Kings: launch 1 to 3 coins at once on Raydium LaunchLab or pump.fun. The launcher uploads the images, signs everything from their own wallet and pays the fees.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -21,7 +21,7 @@ const ED25519_SPKI = Buffer.from('302a300506032b6570032100', 'hex');
 const CHALLENGE_TTL = 5 * 60 * 1000;
 const HOLD_TTL = 15 * 60 * 1000; // how long a launch session lasts
 const MAX_BATCH = 3; // coins per launch session
-// Raydium's own platform config. Used until the owner makes CryptoGamePad's own (admin page) and sets PLATFORM_ID.
+// Raydium's own platform config. Used until the owner makes Scrap Kings's own (admin page) and sets PLATFORM_ID.
 const RAYDIUM_PLATFORM = { mainnet: '4Bu96XjU84XjPDSpveTVf6LYGCkfW5FK7SNkREWcEfV4', devnet: '2Jx4KTDrVSdWNazuGpcA8n3ZLTRGGBDxAWhuKe2Xcj2a' };
 const RETRY_MS = Number(process.env.LAUNCH_RETRY_MS) || 1500; // wait between looks for a fresh launch on the chain
 
@@ -41,7 +41,7 @@ const cfg = () => ({
     tokenCa: B58_RE.test((process.env.TOKEN_CA || '').trim()) ? process.env.TOKEN_CA.trim() : '',
   platformId: B58_RE.test((process.env.PLATFORM_ID || '').trim()) ? process.env.PLATFORM_ID.trim() : '',
   maxBuy: process.env.CLUSTER === 'mainnet' ? 10 : 5,
-  // pump.fun: the wallet that receives CryptoGamePad's share of each coin's creator fees. pump.fun launches are off without it.
+  // pump.fun: the wallet that receives Scrap Kings's share of each coin's creator fees. pump.fun launches are off without it.
   pump: pumpShare(),
   // The founder wallet: its mainnet launches open GMGN.
   founderWallet: B58_RE.test((process.env.FOUNDER_WALLET || '').trim()) ? process.env.FOUNDER_WALLET.trim() : '',
@@ -79,7 +79,7 @@ function verifySignature(wallet, message, sigB64) {
 
 const challenges = new Map();
 function challengeMessage(wallet, nonce, expires) {
-  return 'CryptoGamePad Launch\nSign to prove you own this wallet. This sends no transaction and costs nothing.\nWallet: ' + wallet + '\nNonce: ' + nonce + '\nExpires: ' + new Date(expires).toISOString();
+  return 'Scrap Kings Launch\nSign to prove you own this wallet. This sends no transaction and costs nothing.\nWallet: ' + wallet + '\nNonce: ' + nonce + '\nExpires: ' + new Date(expires).toISOString();
 }
 
 const hits = new Map();
@@ -392,7 +392,7 @@ async function verifySplit(c, sig, mint, wallet, share) {
     .map((ix) => { try { return chain.b58decode(ix.data); } catch (e) { return Buffer.alloc(0); } });
   return t.signers[0] === wallet && hasShare({ wallet, feeData }, share);
 }
-// True when a transaction set exactly this fee split: the launcher keeps the rest, CryptoGamePad gets its share.
+// True when a transaction set exactly this fee split: the launcher keeps the rest, Scrap Kings gets its share.
 function hasShare(vr, share) {
   const one = (address, bps) => { const b = Buffer.alloc(34); chain.b58decode(address).copy(b); b.writeUInt16LE(bps, 32); return b; };
   const want = Buffer.concat([PUMP_SPLIT, Buffer.from([2, 0, 0, 0]), one(vr.wallet, 10000 - share.bps), one(share.wallet, share.bps)]);
@@ -415,13 +415,13 @@ async function launched(req, res) {
   if (vr.wallet !== a.hold.wallet) return send(res, 422, { error: 'That transaction is not a launch by your wallet.' });
   let shareBps = 0;
   if (vr.venue === 'launchlab') {
-    if (!vr.keys.includes(platformFor(a.c))) return send(res, 422, { error: 'That coin was not launched on the CryptoGamePad platform.' });
+    if (!vr.keys.includes(platformFor(a.c))) return send(res, 422, { error: 'That coin was not launched on the Scrap Kings platform.' });
   } else {
     if (!a.c.pump) return send(res, 422, { error: 'pump.fun launches are not set up on this site.' });
     if (a.c.pump.wallet !== vr.wallet) {
       const splitSig = text(b.splitSignature, 120);
       const ok = hasShare(vr, a.c.pump) || (/^[1-9A-HJ-NP-Za-km-z]{60,100}$/.test(splitSig) && await verifySplit(a.c, splitSig, mint, vr.wallet, a.c.pump));
-      if (!ok) return send(res, 422, { error: 'That launch did not include the CryptoGamePad creator fee share.' });
+      if (!ok) return send(res, 422, { error: 'That launch did not include the Scrap Kings creator fee share.' });
       shareBps = a.c.pump.bps;
     }
   }
@@ -438,7 +438,7 @@ async function launched(req, res) {
 }
 
 
-// ---- A coin's page: what CryptoGamePad knows (dev, image, links) plus the chain's public numbers, cached briefly ----
+// ---- A coin's page: what Scrap Kings knows (dev, image, links) plus the chain's public numbers, cached briefly ----
 const coinCache = new Map();
 function findLaunched(c, mint) {
   const d = loadBook(c);
@@ -449,7 +449,7 @@ async function coinInfo(res, mint) {
   const c = cfg();
   if (!B58_RE.test(mint)) return send(res, 404, { error: 'No such coin.' });
   const f = findLaunched(c, mint);
-  if (!f) return send(res, 404, { error: 'That coin was not launched from CryptoGamePad.' });
+  if (!f) return send(res, 404, { error: 'That coin was not launched from Scrap Kings.' });
   const key = c.cluster + ':' + mint, hit = coinCache.get(key);
   let onchain;
   if (hit && Date.now() - hit.at < 45000) onchain = hit.data;
@@ -640,5 +640,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log('CryptoGamePad listening on ' + PORT + ', data in ' + DATA_DIR));
+if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log('Scrap Kings listening on ' + PORT + ', data in ' + DATA_DIR));
 module.exports = server;
