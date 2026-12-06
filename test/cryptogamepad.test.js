@@ -12,6 +12,7 @@ function check(label, ok, extra) { console.log((ok ? 'PASS ' : 'FAIL ') + label 
 (async () => {
   process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cryptogamepad-'));
   process.env.LAUNCH_RETRY_MS = '5';
+  process.env.MAX_BATCH = '3';
   process.env.ADMIN_TOKEN = 'a'.repeat(32);
   const chain = require('../chain.js');
   const wallet = () => {

@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.svg?v=sp2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Scrap Kings Coin Launchpad</title>
-<meta name="description" content="Launch up to three coins at once on Raydium LaunchLab or pump.fun, from your own wallet.">
+<title>Scrap Kings</title>
+<meta name="description" content="Build ridiculous cars, bolt on weapons and fight in demolition arenas. The Scrap Kings founder coin launches on Raydium LaunchLab.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scrap Kings">
-<meta property="og:title" content="Scrap Kings: launch up to three coins at once">
-<meta property="og:description" content="Launch up to three coins at once on Raydium LaunchLab or pump.fun, from your own wallet.">
+<meta property="og:title" content="Scrap Kings: demolition car combat">
+<meta property="og:description" content="Build ridiculous cars, bolt on weapons and fight in demolition arenas. The Scrap Kings founder coin launches on Raydium LaunchLab.">
 <meta property="og:url" content="https://scrapkings.xyz/">
 <meta property="og:image" content="https://scrapkings.xyz/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scrap Kings: launch up to three coins at once">
-<meta name="twitter:description" content="Launch up to three coins at once on Raydium LaunchLab or pump.fun, from your own wallet.">
+<meta name="twitter:title" content="Scrap Kings: demolition car combat">
+<meta name="twitter:description" content="Build ridiculous cars, bolt on weapons and fight in demolition arenas. The Scrap Kings founder coin launches on Raydium LaunchLab.">
 <meta name="twitter:image" content="https://scrapkings.xyz/share-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0d3482">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body class="app">
+<body class="app founder">
 <aside class="side">
   <a href="/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffd21f"/><rect x="13" y="30" width="10" height="21" rx="5" fill="#0d3482"/><rect x="27" y="13" width="10" height="38" rx="5" fill="#0d3482"/><rect x="41" y="22" width="10" height="29" rx="5" fill="#a4503f"/></svg><span>Scrap Kings</span></a>
   <nav class="nav" aria-label="Main">
@@ -45,10 +45,9 @@
       </svg>
       <div class="from" aria-hidden="true"><i></i><small>your wallet</small></div>
       <div class="to" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h1>The crypto game launchpad. <span>Launch yours next.</span></h1>
-      <p class="lead">Home of the Scrap Kings main coin. Anyone can launch their own game or crypto coin here, up to three at once, and see which one sticks.</p>
-      <p>Fill up to three slots, pick Raydium LaunchLab or pump.fun, and approve the batch in your own wallet. Scrap Kings never holds your SOL.</p>
-      <div class="cta"><a href="#create" data-tab="create" class="btn go lg">Launch coins</a><a href="#guide" data-tab="guide" class="btn lg">Docs</a></div>
+      <h1>Build it. Armor it. <span>Wreck everyone.</span></h1>
+      <p class="lead">Scrap Kings is a multiplayer demolition-arena car combat game, coming soon. Its founder coin launches here on Raydium LaunchLab.</p>
+      <div class="cta"><a href="#create" data-tab="create" class="btn go lg">Launch the coin</a></div>
     </div>
     <div class="ca" id="cabar" hidden><span><b>CA:</b> <code id="catext"></code></span><a class="btn go" id="camain" href="#">View main coin</a><button class="btn" id="cacopy" type="button">Copy CA</button></div>
     <div class="ticker" id="ticker" hidden><div class="trk" id="trk"></div></div>
@@ -63,7 +62,7 @@
       <li><b>Checked before you sign</b><span>Every launch is verified and dry run.</span></li>
       <li><b>Read from the chain</b><span>Coin pages show public on-chain numbers.</span></li>
     </ul>
-    <div class="finder">
+    <div class="finder" hidden>
       <div class="filters" id="filters" role="group" aria-label="Launchpad">
         <button type="button" class="f on" data-f="">All</button><button type="button" class="f" data-f="launchlab">Raydium LaunchLab</button><button type="button" class="f" data-f="pump">pump.fun</button>
       </div>
@@ -77,8 +76,8 @@
   <!-- Create Coins -->
   <section id="tab-create" hidden>
     <div class="hero-batch">
-      <h1>Build your batch</h1>
-      <p>One to three coins on one launchpad, from your own wallet.</p>
+      <h1>Launch Scrap Kings</h1>
+      <p>The founder coin, from the founder wallet, on Raydium LaunchLab.</p>
       <div class="rail" id="rail"></div>
     </div>
     <div class="step">
@@ -133,11 +132,11 @@
     <div class="step coinform">
       <h3><span class="title">Coin</span> <button class="cp remove" type="button">Remove</button></h3>
       <div class="in"><table class="form"><tbody>
-        <tr><td class="k"><label>Coin Name <span class="req">*</span></label></td><td><input type="text" class="nm" maxlength="32" placeholder="Block Party" autocomplete="off"></td><td class="h">Name shown</td></tr>
+        <tr><td class="k"><label>Coin Name <span class="req">*</span></label></td><td><input type="text" class="nm" maxlength="32" placeholder="Scrap Kings" autocomplete="off"></td><td class="h">Name shown</td></tr>
         <tr class="airow"><td class="k"></td><td><button type="button" class="btn aifill">Make ticker and logo</button><div class="aifillmsg msg" role="status"></div></td><td class="h">AI keeps your name</td></tr>
-        <tr><td class="k"><label>Ticker Symbol <span class="req">*</span></label></td><td><input type="text" class="tk short" maxlength="10" placeholder="BLOCK" autocomplete="off"></td><td class="h">Different for each coin</td></tr>
+        <tr><td class="k"><label>Ticker Symbol <span class="req">*</span></label></td><td><input type="text" class="tk short" maxlength="10" placeholder="KINGS" autocomplete="off"></td><td class="h">Different for each coin</td></tr>
         <tr><td class="k"><label>Coin Image <span class="req">*</span></label></td><td><input type="file" class="logofile" accept="image/png,image/jpeg,image/webp,image/gif"> <span class="thumb">&#9671;</span></td><td class="h">Up to 8 MB</td></tr>
-        <tr><td class="k"><label>Your First Buy</label></td><td><input type="text" class="buy short" value="0.1" inputmode="decimal"> SOL</td><td class="h buyhint"></td></tr>
+        <tr><td class="k"><label>Your First Buy</label></td><td><input type="text" class="buy short" value="0.5" inputmode="decimal"> SOL</td><td class="h buyhint"></td></tr>
         <tr><td class="k"><label>Description</label></td><td><textarea class="ds" maxlength="500"></textarea></td><td class="h">Optional</td></tr>
       </tbody></table>
       <details><summary>Optional links</summary><table class="form"><tbody>
@@ -175,7 +174,7 @@
     </div>
   </section>
 
-  <p class="fine">Launching creates real coins on Solana's <span id="fnet">devnet</span>. You sign every transaction in your own wallet and pay its fees; Scrap Kings never holds your SOL. A coin can lose all of its value. Scrap Kings does not vouch for any coin launched here. Nothing here is financial advice. Scrap Kings is not affiliated with or endorsed by Hormel Foods or the SPAM&reg; brand.</p>
+  <p class="fine">Launching creates a real coin on Solana's <span id="fnet">devnet</span>. You sign every transaction in your own wallet and pay its fees; Scrap Kings never holds your SOL. A coin can lose all of its value. Nothing here is financial advice.</p>
 </main>
 
 <script src="/launch.js"></script>

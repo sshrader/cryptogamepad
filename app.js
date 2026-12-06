@@ -18,7 +18,7 @@
   showTab((location.hash||'').slice(1));
 
   /* ---------- 1 to 3 coin forms ---------- */
-  function maxBatch(){return (st&&st.maxBatch)||3}
+  function maxBatch(){return (st&&st.maxBatch)||1}
   function q(c,s){return c.box.querySelector(s)}
   var venue='launchlab';try{if(localStorage.getItem('cryptogamepad-venue')==='pump')venue='pump'}catch(e){}
   var NAMES={launchlab:'Raydium LaunchLab',pump:'pump.fun'};
@@ -91,6 +91,7 @@
   }
   $('add').addEventListener('click',function(){$('review').hidden=true;addCoin()});
   addCoin();
+  (function(){var c=coins[0];q(c,'.nm').value='Scrap Kings';q(c,'.tk').value='KINGS';loadImage(c,'/placeholder-logo.svg',function(){});redraw()})();
 
   /* ---------- AI ideas: suggestions that can be put into the slots ---------- */
   function aiSay(t,cls){var m=$('aimsg');m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')}

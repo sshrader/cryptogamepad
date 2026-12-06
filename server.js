@@ -20,7 +20,7 @@ const B58_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const ED25519_SPKI = Buffer.from('302a300506032b6570032100', 'hex');
 const CHALLENGE_TTL = 5 * 60 * 1000;
 const HOLD_TTL = 15 * 60 * 1000; // how long a launch session lasts
-const MAX_BATCH = 3; // coins per launch session
+const MAX_BATCH = Math.max(1, +process.env.MAX_BATCH || 1); // coins per launch session: Scrap Kings launches one
 // Raydium's own platform config. Used until the owner makes Scrap Kings's own (admin page) and sets PLATFORM_ID.
 const RAYDIUM_PLATFORM = { mainnet: '4Bu96XjU84XjPDSpveTVf6LYGCkfW5FK7SNkREWcEfV4', devnet: '2Jx4KTDrVSdWNazuGpcA8n3ZLTRGGBDxAWhuKe2Xcj2a' };
 const RETRY_MS = Number(process.env.LAUNCH_RETRY_MS) || 1500; // wait between looks for a fresh launch on the chain
@@ -284,6 +284,9 @@ async function reserve(req, res) {
   if (!ch || ch.wallet !== wallet || ch.expires < Date.now()) return send(res, 401, { error: 'That sign-in expired. Press the button again.' });
   if (!verifySignature(wallet, challengeMessage(wallet, nonce, ch.expires), body.signature)) return send(res, 401, { error: 'The signature did not match this wallet.' });
   const d = loadBook(c);
+  // Scrap Kings launches one coin, from the founder wallet only.
+  if (c.founderWallet && wallet !== c.founderWallet) return send(res, 403, { error: 'Only the founder wallet can launch here.' });
+  if (c.cluster === 'mainnet' && !process.env.ALLOW_RELAUNCH && Object.keys(d.launched).length) return send(res, 409, { error: 'The Scrap Kings coin has already launched.' });
   // A wallet keeps one session at a time, so asking again replaces it.
   for (const k of Object.keys(d.holds)) if (d.holds[k].wallet === wallet) delete d.holds[k];
   const token = crypto.randomBytes(24).toString('hex'), key = 'h' + crypto.randomBytes(6).toString('hex');
@@ -583,6 +586,9 @@ async function rpcProxy(req, res, cluster) {
   } catch (e) { send(res, 502, { error: 'The RPC did not answer.' }); }
 }
 
+// A simple stand-in coin image (crown on a gear) until the real logo is ready.
+const PLACEHOLDER_LOGO = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1b1b1f"/><circle cx="256" cy="256" r="200" fill="#3a3a42" stroke="#ffb800" stroke-width="16" stroke-dasharray="36 18"/><circle cx="256" cy="256" r="150" fill="#26262c"/><path d="M130 330 L150 190 L206 252 L256 160 L306 252 L362 190 L382 330 Z" fill="#ffb800"/><rect x="130" y="336" width="252" height="34" rx="8" fill="#e09a00"/><circle cx="150" cy="186" r="14" fill="#ffd54a"/><circle cx="256" cy="156" r="14" fill="#ffd54a"/><circle cx="362" cy="186" r="14" fill="#ffd54a"/></svg>';
+
 function serveStatic(res, file, type, extra) {
   let data;
   try { data = fs.readFileSync(file); } catch (e) { return send(res, 404, 'Not found'); }
@@ -630,6 +636,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff' });
       return res.end(fs.readFileSync(INDEX));
     }
+    if (p === '/placeholder-logo.svg') return send(res, 200, PLACEHOLDER_LOGO, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' });
     if (p === '/share-card.png') return serveStatic(res, path.join(__dirname, 'share-card.png'), 'image/png');
     if (p === '/favicon.svg') { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' }); return res.end(FAVICON); }
     if (p === '/favicon.ico' || p === '/apple-touch-icon.png') return send(res, 200, art.brandPng(p === '/favicon.ico' ? 64 : 180), { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' });

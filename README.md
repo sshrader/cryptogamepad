@@ -1,6 +1,6 @@
 # Scrap Kings
 
-A crypto and gaming themed launchpad, forked from SpamPad. Launch **1 to 3 coins at once** on **Raydium LaunchLab** or **pump.fun**, from your own wallet. One wallet approval covers the batch; each coin succeeds or fails on its own.
+Scrap Kings: the home of a multiplayer demolition car combat game and its founder coin. Forked from SpamPad and cut down to one launch (placeholder name `Scrap Kings`, ticker `KINGS`, stand-in logo, 0.5 SOL first buy). Set `FOUNDER_WALLET` so only that wallet can launch. Launch **1 to 3 coins at once** on **Raydium LaunchLab** or **pump.fun**, from your own wallet. One wallet approval covers the batch; each coin succeeds or fails on its own.
 
 Status: first build. **Not yet run against a live network.** Test on devnet before mainnet.
 
@@ -27,6 +27,8 @@ Status: first build. **Not yet run against a live network.** Test on devnet befo
 | `ADMIN_TOKEN` | password for `/admin` |
 | `TOKEN_CA` | the main Scrap Kings coin: shown on the front page with a link to its coin page, so everyone else launches alongside it |
 | `BLOCKED_WORDS` | optional |
+| `MAX_BATCH` | coins per launch, default 1 (Scrap Kings launches one) |
+| `ALLOW_RELAUNCH` | set to launch again on mainnet; otherwise mainnet allows one launch ever |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | turn on AI ideas with Cloudflare Workers AI (free daily allowance) |
 | `OPENAI_API_KEY` | turns on AI ideas with OpenAI, used only if the Cloudflare pair is not set |
 | `CLOUDFLARE_TEXT_MODEL`, `CLOUDFLARE_IMAGE_MODEL` | default Llama 3.3 70B (fast) and FLUX.1 schnell |

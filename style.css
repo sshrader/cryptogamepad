@@ -293,3 +293,6 @@ body.app:before{margin:0 0 0 -220px;position:relative;z-index:4}
 .meta2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.meta2 .chip{font-size:12px;padding:1px 9px;background:var(--field)}
 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.route path,.trk{animation:none!important}.ticker{overflow-x:auto}}
+
+/* Scrap Kings launches one coin: hide the batch-era controls */
+body.founder #v-pump,body.founder #vfee,body.founder #aibox,body.founder #add,body.founder #addnote,body.founder .remove,body.founder .airow,body.founder .rail,body.founder .ticker,body.founder .how,body.founder .facts,body.founder .venues{display:none!important}
