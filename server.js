@@ -13,6 +13,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : path.join(__dirname, 'data'));
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const INDEX = path.join(__dirname, 'index.html');
+const LAUNCHER = path.join(__dirname, 'launcher.html'); // the coin launcher, served only at /admin/launch
 const COIN_PAGE = path.join(__dirname, 'coin.html');
 
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
@@ -285,6 +286,7 @@ async function reserve(req, res) {
   if (!verifySignature(wallet, challengeMessage(wallet, nonce, ch.expires), body.signature)) return send(res, 401, { error: 'The signature did not match this wallet.' });
   const d = loadBook(c);
   // Scrap Kings launches one coin, from the founder wallet only.
+  if (c.cluster === 'mainnet' && !c.founderWallet) return send(res, 503, { error: 'Launching is off until FOUNDER_WALLET is set on the server.' });
   if (c.founderWallet && wallet !== c.founderWallet) return send(res, 403, { error: 'Only the founder wallet can launch here.' });
   if (c.cluster === 'mainnet' && !process.env.ALLOW_RELAUNCH && Object.keys(d.launched).length) return send(res, 409, { error: 'The Scrap Kings coin has already launched.' });
   // A wallet keeps one session at a time, so asking again replaces it.
@@ -636,6 +638,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff' });
       return res.end(fs.readFileSync(INDEX));
     }
+    if (p === '/admin/launch') { res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' }); return res.end(fs.readFileSync(LAUNCHER)); }
     if (p === '/placeholder-logo.svg') return send(res, 200, PLACEHOLDER_LOGO, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' });
     if (p === '/share-card.png') return serveStatic(res, path.join(__dirname, 'share-card.png'), 'image/png');
     if (p === '/favicon.svg') { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' }); return res.end(FAVICON); }

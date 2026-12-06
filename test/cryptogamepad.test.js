@@ -79,7 +79,7 @@ function check(label, ok, extra) { console.log((ok ? 'PASS ' : 'FAIL ') + label 
   const after = await state();
   check('three launches are on the list', after.count === 3);
 
-  for (const p of ['/', '/coin/' + la.mint, '/admin', '/app.js', '/style.css', '/favicon.svg', '/favicon.ico']) check('serves ' + p, (await fetch(base + p)).status === 200);
+  for (const p of ['/', '/admin/launch', '/coin/' + la.mint, '/admin', '/app.js', '/style.css', '/favicon.svg', '/favicon.ico']) check('serves ' + p, (await fetch(base + p)).status === 200);
   const info = await (await fetch(base + '/api/coin/' + la.mint)).json();
   check('coin page data answers without chain data', info.symbol === 'AAA' && Array.isArray(info.notes));
 
